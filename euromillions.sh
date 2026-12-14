@@ -127,7 +127,7 @@ has_locale () {
 	local want
 
 	want=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]' | tr -d '-')
-	locale -a 2>/dev/null | tr '[:upper:]' '[:lower:]' | tr -d '-' | grep -qx "$want"
+	locale -a 2>/dev/null | tr '[:upper:]' '[:lower:]' | tr -d '-' | grep -x "$want" >/dev/null
 }
 
 # gettext ignores LANGUAGE when the locale is C, so a C locale is
@@ -344,7 +344,7 @@ send_alert () {
 		return 1
 	fi
 
-	if printf '%s' "$subject" | LC_ALL=C grep -q '[^ -~]'; then
+	if printf '%s' "$subject" | LC_ALL=C grep '[^ -~]' >/dev/null; then
 		subject=$(encode_header "$subject")
 	fi
 
